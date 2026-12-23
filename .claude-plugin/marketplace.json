@@ -1,0 +1,16 @@
+{
+  "name": "clear-replies-atomic-marketplace",
+  "owner": {
+    "name": "adam-atomic-git"
+  },
+  "metadata": {
+    "description": "Short, clear replies plugin."
+  },
+  "plugins": [
+    {
+      "name": "clear-replies-atomic",
+      "source": "./",
+      "description": "Shorter replies that keep the meaning."
+    }
+  ]
+}

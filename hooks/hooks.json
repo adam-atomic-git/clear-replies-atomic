@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/clear-replies.sh\" start \"${CLAUDE_PLUGIN_DATA}\"", "timeout": 5 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/clear-replies.sh\" remind \"${CLAUDE_PLUGIN_DATA}\"", "timeout": 5 }] }
+    ]
+  }
+}

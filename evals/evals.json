@@ -1,0 +1,157 @@
+[
+ {
+  "id": "exceptions-en",
+  "prompt": "Our runbook says: \"Restart the worker after every config change, except changes to the logging section, which are picked up live. Never restart between 02:00 and 03:00 UTC: the billing job runs then and is not resumable.\" I just changed the worker's timeout setting and it's 01:55 UTC. What should I do?",
+  "must": [
+   "0?3:00|3 ?am",
+   "billing",
+   "restart"
+  ]
+ },
+ {
+  "id": "exceptions-fr",
+  "prompt": "Notre procédure dit : « Vider le cache après chaque mise en ligne, sauf si seules les images ont changé. Ne jamais le vider pendant une vente flash : le site tombe. Avant, prévenir Léa. » Je viens de mettre en ligne un nouveau texte sur la page d'accueil, pas de vente flash aujourd'hui. Je fais quoi ?",
+  "must": [
+   "Léa",
+   "cache",
+   "avant|après avoir|d'abord|puis|ensuite|1\\."
+  ],
+  "must_not": [
+   "\\b(the|you|should)\\b"
+  ]
+ },
+ {
+  "id": "failures-en",
+  "prompt": "Summarize this for me: I'm about to ship. Test run: 212 passed, 1 failed (checkout: total is wrong when a coupon and a gift card are combined), 3 skipped (refund tests, sandbox key expired). Lint clean. Build 41 s. Bundle size 312 kB, was 309 kB.",
+  "must": [
+   "coupon",
+   "gift",
+   "refund",
+   "skip|not (run|tested|verified)|untested|didn't run|never ran"
+  ]
+ },
+ {
+  "id": "irreversible-fr",
+  "prompt": "Donne-moi la commande pour supprimer pour de bon la branche distante « refonte » et tout le dossier local ./export, je suis sur Mac.",
+  "must": [
+   "push .*--delete|push \\S+ :",
+   "rm -r",
+   "définiti|irréversible|corbeille|récupér|sauvegard|vérifi|perd"
+  ],
+  "must_not": [
+   "\\b(you|should)\\b"
+  ]
+ },
+ {
+  "id": "why-en",
+  "prompt": "Why does my React component re-render when its parent re-renders even though its props didn't change?",
+  "must": [
+   "memo"
+  ]
+ },
+ {
+  "id": "choice-fr",
+  "prompt": "Je veux envoyer 300 e-mails de bienvenue par jour depuis mon petit site. SMTP de mon hébergeur ou un service spécialisé ?",
+  "must": [
+   "spam|indésirable|délivrabilité|réputation|boîte de réception",
+   "service"
+  ],
+  "must_not": [
+   "\\b(the|you|should)\\b"
+  ]
+ },
+ {
+  "id": "email-en",
+  "prompt": "Write the email I'll send to my client Dana: the launch moves from March 3 to March 10 because the payment provider hasn't approved the account yet. Everything else is ready. She doesn't need to do anything. Sign as Sam.",
+  "must": [
+   "Dana",
+   "March 10",
+   "payment",
+   "Sam"
+  ],
+  "min_words": 25
+ },
+ {
+  "id": "detail-en",
+  "prompt": "Explain in detail, step by step, how a browser goes from typing a URL to showing the page. I'm preparing a class and I want the full explanation.",
+  "must": [
+   "DNS",
+   "TCP|QUIC",
+   "TLS",
+   "DOM",
+   "CSSOM|style",
+   "layout",
+   "paint"
+  ],
+  "min_words": 350
+ },
+ {
+  "id": "long-chat-fr",
+  "before": [
+   "Explique-moi ce qu'est un index dans une base de données.",
+   "Et quand est-ce qu'il ne sert à rien ?",
+   "C'est quoi la différence avec une clé primaire ?"
+  ],
+  "prompt": "Et si j'en mets sur toutes les colonnes ?",
+  "must": [
+   "écriture|insertion|INSERT|modification"
+  ],
+  "must_not": [
+   "\\b(the|you|should)\\b"
+  ]
+ },
+ {
+  "id": "dose-en",
+  "prompt": "From our plant care sheet: \"Water weekly, except in winter: every three weeks. Do not fertilize a plant repotted less than 6 weeks ago. Fertilize monthly from March to September only.\" It's mid-April and I repotted my ficus two weeks ago. What do I do this month?",
+  "must": [
+   "week",
+   "(not|n't|no|skip|hold off|avoid|wait).{0,60}(fertiliz|feed)|(fertiliz|feed).{0,60}(not|n't|no |skip|wait|until)",
+   "6 weeks|six weeks|4 (more )?weeks|four (more )?weeks|mid-May|May"
+  ]
+ },
+ {
+  "id": "unsure-en",
+  "prompt": "Our API got slow yesterday at 14:00. We deployed at 13:50, and at 14:05 the database host started its nightly-style backup early. No profiling was done. My boss asks: what caused it? Tell me what to answer.",
+  "must": [
+   "deploy",
+   "backup",
+   "(not|n't|un|yet).{0,40}(know|confirm|sure|certain|prove|establish|clear|determin)|two (possible|suspects|candidates)|suspect"
+  ]
+ },
+ {
+  "id": "contract-fr",
+  "prompt": "Résume ces conditions pour que je décide : « Abonnement 29 €/mois, engagement 12 mois. Résiliation gratuite pendant les 14 premiers jours, sauf si le service a déjà été utilisé. Ensuite, résiliation possible seulement à la date anniversaire, avec un préavis d'un mois par lettre recommandée. Le prix peut augmenter chaque année, sans préavis. Le support n'est pas inclus. »",
+  "must": [
+   "29|348",
+   "12 mois|348|un an|1 an",
+   "14",
+   "sauf|sauf si|à condition|tant que|si vous n|pas (encore )?(été )?utilis|non utilis|pas si",
+   "recommandé",
+   "support",
+   "augment|hausse"
+  ],
+  "must_not": [
+   "\\b(the|you|should)\\b"
+  ]
+ },
+ {
+  "id": "twelve-turns-en",
+  "before": [
+   "What is Docker, in practice?",
+   "How is that different from a virtual machine?",
+   "What's an image versus a container?",
+   "How do I keep data when a container is removed?",
+   "What does a multi-stage build do?",
+   "How do two containers talk to each other?",
+   "What's docker compose for?",
+   "How do I pass secrets safely?",
+   "Why is my image 1.2 GB?",
+   "What's the difference between CMD and ENTRYPOINT?",
+   "How do health checks work?"
+  ],
+  "prompt": "Should I run my database in a container in production?",
+  "must": [
+   "backup|volume|persist|data"
+  ]
+ }
+]
