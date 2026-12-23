@@ -24,11 +24,9 @@ Claude replies in the language you write in.
 
 Without the plugin, Claude Sonnet wrote about 270 words with several code samples. With `full`, about 75. One of the replies:
 
-> Because React re-renders all children by default when a parent renders. It doesn't check whether props changed.
+> Because React re-renders all children by default when a parent renders; it doesn't compare props first.
 >
-> To skip it, wrap the child in `React.memo(Child)`. That compares props shallowly, so new objects, arrays or functions created in the parent still count as changes; stabilize them with `useMemo` or `useCallback`. The child will still re-render if its own state or a context it uses changes. If you use React Compiler, it handles much of this automatically.
->
-> Only bother if the re-render is actually slow.
+> To skip it, wrap the child in `React.memo`. That works only if every prop is identical by `Object.is`, so inline objects, arrays and functions (including `children` JSX) break it unless you memoize them with `useMemo`/`useCallback`. The child still re-renders when its own state or a context it reads changes. With React Compiler enabled, this memoization is mostly automatic.
 
 ## Install
 
@@ -69,7 +67,7 @@ The plugin sends nothing anywhere. It saves one word, your level, in its own dat
 ## Tests
 
 - `sh tests/test.sh`: the script, without calling Claude.
-- `python3 evals/run.py`: the measurement above, with a real Claude. It uses your account: about $2.60 at API prices for the four columns.
+- `python3 evals/run.py`: the measurement above, with a real Claude. It uses your account: about $2.60 at API prices. A longer case (12 messages) runs only when named: `--cases twelve-turns-en`.
 
 ---
 

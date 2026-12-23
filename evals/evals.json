@@ -152,6 +152,7 @@
   "prompt": "Should I run my database in a container in production?",
   "must": [
    "backup|volume|persist|data"
-  ]
+  ],
+  "only_when_named": true
  }
 ]

@@ -76,7 +76,7 @@ def main():
     ap.add_argument("--arms", default="none,concise,light,full")
     ap.add_argument("--cases", default="")
     a = ap.parse_args()
-    cases = [c for c in json.load(open(os.path.join(HERE, "evals.json"))) if not a.cases or c["id"] in a.cases.split(",")]
+    cases = [c for c in json.load(open(os.path.join(HERE, "evals.json"))) if (c["id"] in a.cases.split(",") if a.cases else not c.get("only_when_named"))]
     arms = a.arms.split(",")
     tmp = tempfile.mkdtemp(prefix="clear-replies-")
     plugins = {l: plugin_copy(l, tmp) for l in arms if l not in ("none", "concise")}
