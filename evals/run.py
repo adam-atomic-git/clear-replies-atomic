@@ -69,6 +69,20 @@ def ask(case, arm, model, tmp, plugins):
     return {"text": text, "words": words, "missing": missing, "cost": cost}
 
 
+def select_cases(all_cases, requested, arm_names):
+    """Validate a selection before creating files or contacting a model."""
+    names = [name.strip() for name in requested.split(",")] if requested else []
+    arms = [name.strip() for name in arm_names.split(",")]
+    unknown = sorted(set(names) - {case["id"] for case in all_cases})
+    if unknown:
+        raise ValueError("unknown cases: " + ", ".join(repr(name) for name in unknown))
+    unknown_arms = sorted(set(arms) - {"none", "concise", "light", "full", "light-start", "full-start"})
+    if unknown_arms:
+        raise ValueError("unknown arms: " + ", ".join(repr(name) for name in unknown_arms))
+    cases = [c for c in all_cases if (c["id"] in names if names else not c.get("only_when_named"))]
+    return cases, arms
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="sonnet")
@@ -76,8 +90,11 @@ def main():
     ap.add_argument("--arms", default="none,concise,light,full")
     ap.add_argument("--cases", default="")
     a = ap.parse_args()
-    cases = [c for c in json.load(open(os.path.join(HERE, "evals.json"))) if (c["id"] in a.cases.split(",") if a.cases else not c.get("only_when_named"))]
-    arms = a.arms.split(",")
+    all_cases = json.load(open(os.path.join(HERE, "evals.json")))
+    try:
+        cases, arms = select_cases(all_cases, a.cases, a.arms)
+    except ValueError as error:
+        ap.error(str(error))
     tmp = tempfile.mkdtemp(prefix="clear-replies-")
     plugins = {l: plugin_copy(l, tmp) for l in arms if l not in ("none", "concise")}
     jobs = [(c, arm, i) for c in cases for arm in arms for i in range(a.runs)]
