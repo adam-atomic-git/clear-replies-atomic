@@ -52,9 +52,30 @@ To change the level, tell Claude: "your replies are too long", "a bit too short"
 
 A smaller check on Claude Opus (6 questions, 1 run) went from 1,321 words to 692 with `full`.
 
+### Compared with Claude Code's Concise style
+
+Concise is built into Claude Code (`/output-style concise`). On coding tasks, `full` is clearly shorter. On plain questions the gap is small, and `light` cuts less than Concise.
+
+Coding tasks: 5 small projects (a bug, a new option, a migration, a review, a refactor), each hiding a fact Claude had to report. Average words per report, Claude Code 2.1.355, 25 December 2026:
+
+| | No style | Concise | `full` | `full` vs Concise |
+|---|---|---|---|---|
+| Claude Sonnet, 4 runs per task | 231 | 175 | 123 | -29% |
+| Claude Opus, 3 runs per task | 260 | 195 | 144 | -26% |
+
+In every finished run the code passed its tests and the expected facts were reported, in all three setups. One Opus run with `full` hung for 10 minutes on a command that was waiting for input. Two reruns went fine; a link with the plugin is neither shown nor ruled out.
+
+Plain questions: words removed compared with no style, same 12 questions, 24 December 2026:
+
+| | Concise | `light` | `full` |
+|---|---|---|---|
+| Claude Sonnet, 4 runs | 33% | 21% | 37% |
+| Claude Opus, 2 runs | 29% | 9% | 37% |
+
 What these numbers don't say:
 
-- The test is small, and "complete" means the expected words were found by a script. Nobody graded the style.
+- The tests are small, and "complete" means the expected words were found by a script. Nobody graded the style.
+- The coding tasks are small projects with a single request per conversation.
 - Short factual questions barely change: Claude is already brief there. Open questions gain the most.
 - Don't expect a much smaller bill. In a real project, most of the cost comes from what Claude reads. The gain is your reading time.
 
@@ -67,7 +88,7 @@ The plugin sends nothing anywhere. It saves one word, your level, in its own dat
 ## Tests
 
 - `sh tests/test.sh`: the script, without calling Claude.
-- `python3 evals/run.py`: the measurement above, with a real Claude. It uses your account: about $2.60 at API prices. A longer case (12 messages) runs only when named: `--cases twelve-turns-en`.
+- `python3 evals/run.py`: the first table above, with a real Claude. It uses your account: about $2.60 at API prices. A longer case (12 messages) runs only when named: `--cases twelve-turns-en`.
 
 ---
 
@@ -102,7 +123,11 @@ Pour changer de niveau, dis-le à Claude : « tes réponses sont trop longues »
 
 ### Mesuré
 
-Sur 12 questions posées 2 fois à Claude Sonnet, `full` écrit 41 % de mots en moins, et les 24 réponses gardent toutes les informations attendues. La simple consigne « Answer concisely. » en retire 13 %. Le test est petit. Tu gagnes surtout du temps de lecture : la facture, elle, dépend surtout de ce que Claude lit.
+Sur 12 questions posées 2 fois à Claude Sonnet, `full` écrit 41 % de mots en moins, et les 24 réponses gardent toutes les informations attendues. La simple consigne « Answer concisely. » en retire 13 %. Le test est petit.
+
+Comparé au style Concise de Claude Code, sur 5 petites tâches de code, les comptes rendus de `full` font 29 % de mots en moins avec Sonnet et 26 % avec Opus, avec les mêmes faits importants signalés. Sur de simples questions, l'écart n'est que de 6 à 11 %, et `light` coupe moins que Concise.
+
+Tu gagnes surtout du temps de lecture : la facture, elle, dépend surtout de ce que Claude lit.
 
 ## License
 
