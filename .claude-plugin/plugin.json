@@ -1,6 +1,6 @@
 {
   "name": "clear-replies-atomic",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shorter replies that keep the meaning: no filler, but every negation, exception, number and warning stays. Three levels (light, full, off), in the language you write in.",
   "license": "MIT",
   "keywords": ["concise", "short-replies", "brevity", "output"],

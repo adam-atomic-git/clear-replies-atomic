@@ -51,14 +51,16 @@ To change the level, tell Claude: "your replies are too long", "a bit too short"
 |---|---|---|
 | Without the plugin | 5,797 | 24 of 24 |
 | One line: "Answer concisely." | 5,022 (-13%) | 24 of 24 |
-| `light` | 4,557 (-21%) | 24 of 24 |
+| `light` (1.1.0) | 4,039 (-30%) | 23 of 24 |
 | `full` | 3,439 (-41%) | 24 of 24 |
+
+`light` was rewritten in 1.1.0 and measured again on 25 December. Its one incomplete reply gave the right action but not the reason behind it.
 
 A smaller check on Claude Opus (6 questions, 1 run) went from 1,321 words to 692 with `full`.
 
 ### Compared with Claude Code's Concise style
 
-Concise is built into Claude Code (`/output-style concise`). On coding tasks, `full` is clearly shorter. On plain questions the gap is small, and `light` cuts less than Concise.
+Concise is built into Claude Code (`/output-style concise`). On coding tasks, `full` is clearly shorter. On plain questions the gap is small. `light` cuts about as much as Concise, in full sentences.
 
 Coding tasks: 5 small projects (a bug, a new option, a migration, a review, a refactor), each hiding a fact Claude had to report. Average words per report, Claude Code 2.1.355, 25 December 2026:
 
@@ -69,17 +71,27 @@ Coding tasks: 5 small projects (a bug, a new option, a migration, a review, a re
 
 In every finished run the code passed its tests and the expected facts were reported, in all three setups. One Opus run with `full` hung for 10 minutes on a command that was waiting for input. Two reruns went fine; a link with the plugin is neither shown nor ruled out.
 
-Plain questions: words removed compared with no style, same 12 questions, 24 December 2026:
+Longer coding sessions: 2 small projects, 6 requests in a row in the same conversation, 25 December 2026. Average words for the 6 reports:
+
+| | Concise | `full` | `full` vs Concise |
+|---|---|---|---|
+| Claude Sonnet, 2 runs per project | 828 | 697 | -16% |
+
+The gap narrows as the session goes on: 19% on the first 3 requests, 13% on the last 3. The code passed its tests in every session and the file Claude was told not to touch stayed untouched. One expected fact, a skipped test, was left out of the last report once by Concise and once by `full`. On Claude Opus, stopped by the budget after 9 comparable requests, `full` was 32% shorter: one run, so only a hint.
+
+Plain questions: words removed compared with no style, same 12 questions, 24 December 2026 (`light` 1.1.0: 25 December, 2 runs on Sonnet and 1 on Opus):
 
 | | Concise | `light` | `full` |
 |---|---|---|---|
-| Claude Sonnet, 4 runs | 33% | 21% | 37% |
-| Claude Opus, 2 runs | 29% | 9% | 37% |
+| Claude Sonnet, 4 runs | 33% | 29% | 37% |
+| Claude Opus, 2 runs | 29% | 39% | 37% |
+
+The new `light` rules were tuned on these 12 questions, so they were also tried on 8 new ones (Claude Sonnet, 2 to 3 runs): 12% fewer words than Concise.
 
 What these numbers don't say:
 
 - The tests are small, and "complete" means the expected words were found by a script. Nobody graded the style.
-- The coding tasks are small projects with a single request per conversation.
+- The coding projects are small, and the longest session has 6 requests.
 - Short factual questions barely change: Claude is already brief there. Open questions gain the most.
 - Don't expect a much smaller bill. In a real project, most of the cost comes from what Claude reads. The gain is your reading time.
 
@@ -129,7 +141,7 @@ Pour changer de niveau, dis-le à Claude : « tes réponses sont trop longues »
 
 Sur 12 questions posées 2 fois à Claude Sonnet, `full` écrit 41 % de mots en moins, et les 24 réponses gardent toutes les informations attendues. La simple consigne « Answer concisely. » en retire 13 %. Le test est petit.
 
-Comparé au style Concise de Claude Code, sur 5 petites tâches de code, les comptes rendus de `full` font 29 % de mots en moins avec Sonnet et 26 % avec Opus, avec les mêmes faits importants signalés. Sur de simples questions, l'écart n'est que de 6 à 11 %, et `light` coupe moins que Concise.
+Comparé au style Concise de Claude Code, sur 5 petites tâches de code, les comptes rendus de `full` font 29 % de mots en moins avec Sonnet et 26 % avec Opus, avec les mêmes faits importants signalés. Sur de simples questions, l'écart n'est que de 6 à 11 %. Sur 6 demandes de code à la suite, `full` reste 16 % plus court avec Sonnet. `light`, réécrit dans la version 1.1.0, coupe à peu près autant que Concise, en phrases complètes.
 
 Tu gagnes surtout du temps de lecture : la facture, elle, dépend surtout de ce que Claude lit.
 
