@@ -4,6 +4,10 @@ A Claude Code plugin that makes Claude's replies shorter without losing what mat
 
 **English** · [Français](#français)
 
+![The same React question answered in 292 words without the plugin and 74 words with it.](.github/before-after.png)
+
+*Real replies from Claude Sonnet, `full` level. This question showed the biggest gap in the test; across all 12 questions, `full` used 41% fewer words.*
+
 ## What it does
 
 A few rules are given to Claude when a conversation starts, and one line reminds it at each message. Claude answers first, gives the reason and the next step, then stops.
