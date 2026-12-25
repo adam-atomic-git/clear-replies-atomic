@@ -145,6 +145,10 @@ Comparé au style Concise de Claude Code, sur 5 petites tâches de code, les com
 
 Tu gagnes surtout du temps de lecture : la facture, elle, dépend surtout de ce que Claude lit.
 
+## Contributing
+
+Bug reports and first pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the tests, and the [`good first issue`](https://github.com/adam-atomic-git/clear-replies-atomic/labels/good%20first%20issue) label lists small tasks to start with.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

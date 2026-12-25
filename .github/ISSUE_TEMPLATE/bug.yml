@@ -1,0 +1,32 @@
+name: Something is wrong
+description: A reply lost something important, a level isn't kept, or a script fails.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: What you asked Claude, or the command
+      description: The question, or the smallest example that shows the problem. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The reply or the output
+      placeholder: Paste it whole, the missing part matters.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you got, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      description: Plugin version, level, Claude model, system.
+      placeholder: 1.1.0, full, Sonnet, macOS
+    validations:
+      required: false
